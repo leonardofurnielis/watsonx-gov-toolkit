@@ -7,11 +7,9 @@ from ibm_aigov_facts_client import (
     DetachedPromptTemplate,
     PromptTemplate,
 )
-from pydantic import BaseModel, PrivateAttr
 from ibm_cloud_sdk_core.authenticators import Authenticator as IBMAuthenticator
-from watsonx_gov.utils.retry import retry, stop_after_attempt
-from watsonx_gov.utils.validation import validate_enum
-from watsonx_gov.supporting_classes.enums import Region, TaskType
+from pydantic import BaseModel, PrivateAttr
+
 from watsonx_gov.schemas import IntegratedSystemCredentials, MetricSpec
 from watsonx_gov.supporting_classes.client_factories import (
     AIGovFactsClientFactory,
@@ -22,12 +20,15 @@ from watsonx_gov.supporting_classes.custom_metrics import (
     CustomMetrics,
 )
 from watsonx_gov.supporting_classes.data_sets import DataSets
+from watsonx_gov.supporting_classes.enums import Region, TaskType
 from watsonx_gov.supporting_classes.utils import (
     retry_if_exception_wos_entitlement,
     suppress_output,
     validate_and_filter_dict,
     validate_container_id,
 )
+from watsonx_gov.utils.retry import retry, stop_after_attempt
+from watsonx_gov.utils.validation import validate_enum
 
 os.environ["REQUESTS_CA_BUNDLE"] = certifi.where()
 

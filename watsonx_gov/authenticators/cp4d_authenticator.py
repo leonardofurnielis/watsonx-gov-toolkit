@@ -1,4 +1,5 @@
 from typing import Literal
+
 from ibm_cloud_sdk_core.authenticators import CloudPakForDataAuthenticator as CP4DAuth
 
 

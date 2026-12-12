@@ -7,7 +7,7 @@ from watsonx_gov.schemas import (
 
 __all__ = [
     "IntegratedSystemCredentials",
-    "WatsonxGovClient",
     "MetricSpec",
     "MetricThreshold",
+    "WatsonxGovClient",
 ]

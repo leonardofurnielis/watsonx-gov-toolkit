@@ -1,13 +1,13 @@
 import logging
 from typing import TYPE_CHECKING, Any
 
-from watsonx_gov.utils.validation import validate_type
 from watsonx_gov.authenticators import (
     CloudPakForDataAuthenticator,
     IAMAuthenticator,
     MCSPV2Authenticator,
 )
 from watsonx_gov.supporting_classes.enums import Region
+from watsonx_gov.utils.validation import validate_type
 
 if TYPE_CHECKING:
     from ibm_cloud_sdk_core.authenticators import Authenticator as IBMAuthenticator

@@ -72,7 +72,7 @@ class Region:
                 if region == value:
                     return region
 
-            raise ValueError("Invalid value for Region: '{}'.".format(value))
+            raise ValueError(f"Invalid value for Region: '{value}'.")
 
         raise TypeError(
             f"Invalid type for Region. "
