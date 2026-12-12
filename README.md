@@ -1,5 +1,5 @@
 <div align="center">
-  <h2>IBM watsonx.governance toolkit</h2>
+  <h2>🐝 IBM watsonx.governance toolkit</h2>
   <p><strong>Providing integrated capabilities to IBM watsonx.governance suite (Factsheets and OpenScale).</strong></p>
  
   <a href="https://github.com/leonardofurnielis/watsonx-gov-toolkit/actions/workflows/test.yml"><img src="https://github.com/leonardofurnielis/watsonx-gov-toolkit/actions/workflows/test.yml/badge.svg" alt="CI"></a>
