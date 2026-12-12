@@ -1,8 +1,6 @@
 from watsonx_gov.client import WatsonxGovClient
-from watsonx_gov.integrated_system import (
+from watsonx_gov.schemas import (
     IntegratedSystemCredentials,
-)
-from watsonx_gov.types import (
     MetricSpec,
     MetricThreshold,
 )

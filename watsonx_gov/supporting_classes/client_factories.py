@@ -2,7 +2,7 @@ import logging
 from typing import TYPE_CHECKING, Any
 
 from watsonx_gov.utils.validation import validate_type
-from watsonx_gov.supporting_classes.authenticators import (
+from watsonx_gov.authenticators import (
     CloudPakForDataAuthenticator,
     IAMAuthenticator,
     MCSPV2Authenticator,
@@ -64,6 +64,7 @@ class AIGovFactsClientFactory:
         container_id: str | None = None,
         container_type: str | None = None,
         region: str = Region.US_SOUTH,
+        service_instance_id: str | None = None,
     ) -> Any:
         """
         Create and return an AI Governance Facts API client.
@@ -89,6 +90,7 @@ class AIGovFactsClientFactory:
                     set_as_current_experiment=True,
                     enable_autolog=False,
                     disable_tracing=True,
+                    service_instance_id=service_instance_id,
                 )
             else:
                 return AIGovFactsClient(
@@ -100,6 +102,7 @@ class AIGovFactsClientFactory:
                     enable_autolog=False,
                     disable_tracing=True,
                     region=region.factsheet,
+                    service_instance_id=service_instance_id,
                 )
 
         except Exception as e:

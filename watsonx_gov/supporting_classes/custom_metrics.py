@@ -5,10 +5,7 @@ from typing import Any
 from pydantic import BaseModel
 from watsonx_gov.utils.validation import validate_enum
 from watsonx_gov.supporting_classes.enums import DataSetType
-from watsonx_gov.integrated_system import (
-    IntegratedSystemCredentials,
-)
-from watsonx_gov.types import MetricSpec
+from watsonx_gov.schemas import IntegratedSystemCredentials, MetricSpec
 from watsonx_gov.supporting_classes.utils import (
     suppress_output,
 )

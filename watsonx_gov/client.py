@@ -12,11 +12,8 @@ from ibm_cloud_sdk_core.authenticators import Authenticator as IBMAuthenticator
 from watsonx_gov.utils.retry import retry, stop_after_attempt
 from watsonx_gov.utils.validation import validate_enum
 from watsonx_gov.supporting_classes.enums import Region, TaskType
-from watsonx_gov.integrated_system import (
-    IntegratedSystemCredentials,
-)
-from watsonx_gov.types import MetricSpec
-from watsonx_gov.supporting_classes.clients import (
+from watsonx_gov.schemas import IntegratedSystemCredentials, MetricSpec
+from watsonx_gov.supporting_classes.client_factories import (
     AIGovFactsClientFactory,
     WMLClientFactory,
     WosClientFactory,
@@ -99,8 +96,8 @@ class WatsonxGovClient(BaseModel):
     _container_type: str | None = PrivateAttr(default=None)
     _deployment_stage: str | None = PrivateAttr(default=None)
 
-    __aigov_client: Any | None = PrivateAttr(default=None)
-    __wos_client: Any | None = PrivateAttr(default=None)
+    _aigov_client: Any | None = PrivateAttr(default=None)
+    _wos_client: Any | None = PrivateAttr(default=None)
 
     def model_post_init(self, __context: Any) -> None:  # noqa: PYI063
         self._container_id = self.space_id if self.space_id else self.project_id
@@ -108,25 +105,26 @@ class WatsonxGovClient(BaseModel):
         self._deployment_stage = "production" if self.space_id else "development"
 
     @property
-    def _aigov_client(self) -> Any:
-        if self.__aigov_client is None:
-            self.__aigov_client = AIGovFactsClientFactory.create_client(
+    def aigov_client(self) -> Any:
+        if self._aigov_client is None:
+            self._aigov_client = AIGovFactsClientFactory.create_client(
                 authenticator=self.authenticator,
                 container_id=self._container_id,
                 container_type=self._container_type,
                 region=self.region,
+                service_instance_id=self.service_instance_id,
             )
-        return self.__aigov_client
+        return self._aigov_client
 
     @property
-    def _wos_client(self) -> Any:
-        if self.__wos_client is None:
-            self.__wos_client = WosClientFactory.create_client(
+    def wos_client(self) -> Any:
+        if self._wos_client is None:
+            self._wos_client = WosClientFactory.create_client(
                 authenticator=self.authenticator,
                 region=self.region,
                 service_instance_id=self.service_instance_id,
             )
-        return self.__wos_client
+        return self._wos_client
 
     def _create_deployment_pta(self, asset_id: str, name: str, model_id: str) -> str:
         wml_client = WMLClientFactory.create_client(
@@ -154,7 +152,7 @@ class WatsonxGovClient(BaseModel):
         prompt_template_details: dict,
         detached_asset_details: dict,
     ) -> str:
-        created_detached_pta = self._aigov_client.assets.create_detached_prompt(
+        created_detached_pta = self.aigov_client.assets.create_detached_prompt(
             **detached_asset_details,
             prompt_details=PromptTemplate(**prompt_template_details),
             detached_information=DetachedPromptTemplate(**detached_details),
@@ -167,7 +165,7 @@ class WatsonxGovClient(BaseModel):
         prompt_template_details: dict,
         asset_details: dict,
     ) -> str:
-        created_pta = self._aigov_client.assets.create_prompt(
+        created_pta = self.aigov_client.assets.create_prompt(
             **asset_details,
             input_mode="freeform",
             prompt_details=PromptTemplate(**prompt_template_details),
@@ -185,7 +183,7 @@ class WatsonxGovClient(BaseModel):
         suppress_output(wml_client.deployments.delete, deployment_id)
 
     def _delete_prompt_asset(self, asset_id: str) -> None:
-        suppress_output(self._aigov_client.assets.delete_prompt_asset, asset_id)
+        suppress_output(self.aigov_client.assets.delete_prompt_asset, asset_id)
 
     def _wos_execute_prompt_setup(
         self,
@@ -205,7 +203,7 @@ class WatsonxGovClient(BaseModel):
         @retry(
             stop=stop_after_attempt(2),
             when=retry_if_exception_wos_entitlement(
-                wos_client=self._wos_client,
+                wos_client=self.wos_client,
                 space_id=self.space_id,
                 project_id=self.project_id,
             ),
@@ -213,7 +211,7 @@ class WatsonxGovClient(BaseModel):
         )
         def _execute():
             return suppress_output(
-                self._wos_client.wos.execute_prompt_setup,
+                self.wos_client.wos.execute_prompt_setup,
                 prompt_template_asset_id=pta_id,
                 space_id=self.space_id,
                 project_id=self.project_id,
@@ -539,7 +537,7 @@ class WatsonxGovClient(BaseModel):
             )
             ```
         """
-        data_sets = DataSets(wos_client=self._wos_client)
+        data_sets = DataSets(wos_client=self.wos_client)
 
         return data_sets.store_payload_records(
             request_records=request_records,
@@ -578,7 +576,7 @@ class WatsonxGovClient(BaseModel):
             )
             ```
         """
-        data_sets = DataSets(wos_client=self._wos_client)
+        data_sets = DataSets(wos_client=self.wos_client)
 
         return data_sets.store_feedback_records(
             request_records=request_records,
@@ -636,7 +634,7 @@ class WatsonxGovClient(BaseModel):
             )
             ```
         """
-        custom_metrics = CustomMetrics(wos_client=self._wos_client)
+        custom_metrics = CustomMetrics(wos_client=self.wos_client)
 
         return custom_metrics.create_metric_definition(
             name=name,
@@ -669,7 +667,7 @@ class WatsonxGovClient(BaseModel):
             )
             ```
         """
-        custom_metrics = CustomMetrics(wos_client=self._wos_client)
+        custom_metrics = CustomMetrics(wos_client=self.wos_client)
 
         return custom_metrics.associate_monitor_instance(
             integrated_system_id=integrated_system_id,
@@ -700,7 +698,7 @@ class WatsonxGovClient(BaseModel):
             )
             ```
         """
-        custom_metrics = CustomMetrics(wos_client=self._wos_client)
+        custom_metrics = CustomMetrics(wos_client=self.wos_client)
 
         return custom_metrics.log_measurements(
             monitor_instance_id=monitor_instance_id,
@@ -744,7 +742,7 @@ class WatsonxGovClient(BaseModel):
             )
             ```
         """
-        custom_metrics = CustomMetrics(wos_client=self._wos_client)
+        custom_metrics = CustomMetrics(wos_client=self.wos_client)
 
         return custom_metrics.log_record_measurements(
             custom_data_set_id=custom_data_set_id,
