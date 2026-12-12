@@ -3,12 +3,13 @@ import uuid
 from typing import Any
 
 from pydantic import BaseModel
-from watsonx_gov.utils.validation import validate_enum
-from watsonx_gov.supporting_classes.enums import DataSetType
+
 from watsonx_gov.schemas import IntegratedSystemCredentials, MetricSpec
+from watsonx_gov.supporting_classes.enums import DataSetType
 from watsonx_gov.supporting_classes.utils import (
     suppress_output,
 )
+from watsonx_gov.utils.validation import validate_enum
 
 
 class CustomMetrics(BaseModel):
@@ -236,7 +237,7 @@ class CustomMetrics(BaseModel):
         )
 
         measurement_request = MonitorMeasurementRequest(
-            timestamp=datetime.datetime.now(datetime.timezone.utc),
+            timestamp=datetime.datetime.now(datetime.UTC),
             run_id=run_id,
             metrics=[request_records],
         )
@@ -251,7 +252,7 @@ class CustomMetrics(BaseModel):
             self._get_patch_request_field("/status/state", "finished"),
             self._get_patch_request_field(
                 "/status/completed_at",
-                datetime.datetime.now(datetime.timezone.utc).strftime(
+                datetime.datetime.now(datetime.UTC).strftime(
                     "%Y-%m-%dT%H:%M:%S.%fZ",
                 ),
             ),

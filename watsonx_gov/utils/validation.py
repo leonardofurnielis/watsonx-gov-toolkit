@@ -12,7 +12,7 @@ def validate_enum(el: str, el_name: str, expected_enum) -> str:
 
     if el not in allowed:
         raise ValueError(
-            "Invalid {} '{}'. Input should be: {}.".format(el_name, el, sorted(allowed))
+            f"Invalid {el_name} '{el}'. Input should be: {sorted(allowed)}."
         )
 
     return el
@@ -21,26 +21,20 @@ def validate_enum(el: str, el_name: str, expected_enum) -> str:
 def validate_type(el, el_name: str, expected_type: type | list[type]):
     if type(expected_type) is not type and type(expected_type) is not list:
         raise TypeError(
-            "Invalid expected_type type '{}'. Input should be: ['type', 'list[type]'].".format(
-                expected_type
-            )
+            f"Invalid expected_type type '{expected_type}'. Input should be: ['type', 'list[type]']."
         )
 
     if type(expected_type) is list:
         if not any(isinstance(el, t) for t in expected_type):
             allowed = ", ".join(t.__name__ for t in expected_type)
             raise TypeError(
-                "Invalid {} type '{}'. Input should be: [{}].".format(
-                    el_name, type(el).__name__, allowed
-                )
+                f"Invalid {el_name} type '{type(el).__name__}'. Input should be: [{allowed}]."
             )
         return el
     else:
         if not isinstance(el, expected_type):  # type: ignore
             raise TypeError(
-                "Invalid {} type '{}'. Input should be: '{}'.".format(
-                    el_name, type(el).__name__, expected_type.__name__
-                )
+                f"Invalid {el_name} type '{type(el).__name__}'. Input should be: '{expected_type.__name__}'."
             )
 
     return el

@@ -6,6 +6,7 @@ from ibm_watson_openscale.supporting_classes.enums import (
     TargetTypes,
 )
 from pydantic import BaseModel
+
 from watsonx_gov.supporting_classes.utils import (
     build_payload,
     suppress_output,

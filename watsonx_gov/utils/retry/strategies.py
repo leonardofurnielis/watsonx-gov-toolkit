@@ -112,7 +112,7 @@ class wait_exponential(_BaseWaitStrategy):
 
     def __call__(self, retry_state: RetryState) -> float:
         delay = self.multiplier * (2 ** (retry_state.retry_number - 1))
-        delay = delay if delay > self.min else self.min
+        delay = max(self.min, delay)
         if self.max is not None and delay > self.max:
             delay = self.max
         return delay
