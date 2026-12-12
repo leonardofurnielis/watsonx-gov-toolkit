@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "watsonx-gov-toolkit"
 version = "0.1.0"
 description = "watsonx-gov-toolkit integrated capabilities to IBM watsonx.governance suite."
-authors = [{ name = "Leonardo Furnielis", email = "leonardofurnielis@outlook.com" }]
+authors = [{ name = "Leonardo Furnielis"}]
 license = { text = "Apache-2.0" }
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
