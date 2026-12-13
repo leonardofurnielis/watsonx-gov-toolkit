@@ -10,6 +10,7 @@ authors = [{ name = "Leonardo Furnielis"}]
 license = { text = "Apache-2.0" }
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
+keywords = ["AI", "watson", "watsonx", "openscale", "IBM", "facts", "factsheets"]
 dependencies = [
     "certifi>=2026.10.23,<2027.0.0",
     "ibm-aigov-facts-client>=1.0.107,<1.0.108",
