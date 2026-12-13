@@ -1,4 +1,4 @@
-site_name: 🐝 watsonx.governance Toolkit
+site_name: 🐝 IBM watsonx.governance Toolkit
 repo_url: https://github.com/leonardofurnielis/watsonx-gov-toolkit
 
 markdown_extensions:
@@ -56,8 +56,8 @@ nav:
 theme:
   name: material
   custom_dir: overrides
-  favicon: _static/assets/favicon.png
-  logo: _static/assets/favicon.png
+  # favicon: _static/assets/favicon.png
+  # logo: _static/assets/favicon.png
   palette:
     - scheme: default
       media: "(prefers-color-scheme: light)"
