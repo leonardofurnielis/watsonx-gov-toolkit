@@ -13,7 +13,9 @@ requires-python = ">=3.11,<3.14"
 keywords = ["AI", "watson", "watsonx", "openscale", "IBM", "facts", "factsheets"]
 dependencies = [
     "certifi>=2026.10.23,<2027.0.0",
+    "httpx>=0.28.1,<1.0.0",
     "ibm-aigov-facts-client>=1.0.107,<1.0.108",
+    "ibm-cloud-sdk-core>=3.25.0,<4.0.0",
     "ibm-watson-openscale>=3.1.11,<3.2.0",
     "ibm-watsonx-ai>=1.9.0,<1.10.0",
     "ipython==9.18.1",
