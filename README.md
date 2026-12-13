@@ -31,6 +31,9 @@ uv add watsonx-gov-toolkit
 
 We welcome contributions! Please see our [issue templates](https://github.com/leonardofurnielis/watsonx-gov-toolkit/new/choose) to get started.
 
+> This is an independent, community-maintained project and is not officially maintained by IBM.
+
+
 ## License
 
 [Apache License 2.0](LICENSE).
