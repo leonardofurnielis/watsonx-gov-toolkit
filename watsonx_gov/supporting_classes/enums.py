@@ -24,6 +24,47 @@ REGION_CONFIG: dict = {
 }
 
 
+class Action:
+    """
+    Describes supported action types.
+
+    Attributes:
+        BLOCKED (str): "blocked".
+        MODIFIED (str): "modified".
+        ALLOWED (str): "allowed".
+    """
+
+    BLOCKED = "blocked"
+    MODIFIED = "modified"
+    ALLOWED = "allowed"
+
+
+class DataSetType:
+    """
+    Supported IBM watsonx.governance tasks.
+
+    Attributes:
+        PAYLOAD (str): "payload".
+        FEEDBACK (str): "feedback".
+    """
+
+    PAYLOAD = "payload"
+    FEEDBACK = "feedback"
+
+
+class Direction:
+    """
+    Describes possible directions (input/output).
+
+    Attributes:
+        INPUT (str): "input".
+        OUTPUT (str): "output".
+    """
+
+    INPUT = "input"
+    OUTPUT = "output"
+
+
 class RegionValue(str):
     @property
     def watsonx(self) -> str:
@@ -101,16 +142,3 @@ class TaskType:
     GENERATION = "generation"
     CODE = "code"
     EXTRACTION = "extraction"
-
-
-class DataSetType:
-    """
-    Supported IBM watsonx.governance tasks.
-
-    Attributes:
-        PAYLOAD (str): "payload".
-        FEEDBACK (str): "feedback".
-    """
-
-    PAYLOAD = "payload"
-    FEEDBACK = "feedback"

@@ -1494,11 +1494,13 @@ wheels = [
 
 [[package]]
 name = "watsonx-gov-toolkit"
-version = "0.1.1"
+version = "0.1.2"
 source = { editable = "." }
 dependencies = [
     { name = "certifi" },
+    { name = "httpx" },
     { name = "ibm-aigov-facts-client" },
+    { name = "ibm-cloud-sdk-core" },
     { name = "ibm-watson-openscale" },
     { name = "ibm-watsonx-ai" },
     { name = "ipython" },
@@ -1515,7 +1517,9 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "certifi", specifier = ">=2026.10.23,<2027.0.0" },
+    { name = "httpx", specifier = ">=0.28.1,<1.0.0" },
     { name = "ibm-aigov-facts-client", specifier = ">=1.0.107,<1.0.108" },
+    { name = "ibm-cloud-sdk-core", specifier = ">=3.25.0,<4.0.0" },
     { name = "ibm-watson-openscale", specifier = ">=3.1.11,<3.2.0" },
     { name = "ibm-watsonx-ai", specifier = ">=1.9.0,<1.10.0" },
     { name = "ipython", specifier = "==9.18.1" },

@@ -20,7 +20,7 @@ markdown_extensions:
   - md_in_html
 
 extra:
-  version: "0.1.1"
+  version: "0.1.2"
 extra_css:
   - _static/css/style.css
 
@@ -52,6 +52,7 @@ plugins:
 nav:
   - API Reference: index.md
   - AI Monitors: monitors/
+  - Guardrails Manager: guardrails/
 
 theme:
   name: material
