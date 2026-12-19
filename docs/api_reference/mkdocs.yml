@@ -52,6 +52,7 @@ plugins:
 nav:
   - API Reference: index.md
   - AI Monitors: monitors/
+  - Guardrails Manager: guardrails/
 
 theme:
   name: material
