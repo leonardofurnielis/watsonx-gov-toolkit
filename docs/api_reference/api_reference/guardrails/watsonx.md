@@ -3,7 +3,7 @@ title: watsonx.governance Guardrails Manager
 ---
 
 
-::: watsonx_gov.WatsonxGovGuardrails
+::: watsonx_gov.WatsonxGovGuardrail
     options:
       members_order: source
       show_root_heading: true
