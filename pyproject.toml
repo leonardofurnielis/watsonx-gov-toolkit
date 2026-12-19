@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "watsonx-gov-toolkit"
-version = "0.1.1"
+version = "0.1.2"
 description = "watsonx-gov-toolkit integrated capabilities to IBM watsonx.governance suite."
 authors = [{ name = "Leonardo Furnielis"}]
 license = { text = "Apache-2.0" }

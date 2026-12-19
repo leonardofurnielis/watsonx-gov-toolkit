@@ -11,5 +11,5 @@ __all__ = [
     "MetricSpec",
     "MetricThreshold",
     "WatsonxGovClient",
-    "WatsonxGovGuardrails"
+    "WatsonxGovGuardrails",
 ]
