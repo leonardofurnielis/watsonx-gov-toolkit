@@ -2,10 +2,11 @@ from datetime import datetime, timedelta
 from typing import Any
 
 import httpx
+from pydantic import Field, PrivateAttr, SecretStr, field_validator
+
 from watsonx_gov.utils.http.authenticators.base import BaseAuthenticator
 from watsonx_gov.utils.http.exceptions import HttpAuthenticationError
 from watsonx_gov.utils.validation import validate_enum
-from pydantic import Field, PrivateAttr, SecretStr, field_validator
 
 
 class OAuth2GrantType:

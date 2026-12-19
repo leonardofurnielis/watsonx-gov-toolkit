@@ -1,4 +1,5 @@
 import pytest
+
 from watsonx_gov.utils.http import HttpService
 from watsonx_gov.utils.http.authenticators import (
     BasicAuthenticator,

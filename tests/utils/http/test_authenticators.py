@@ -3,6 +3,8 @@ from datetime import datetime, timedelta
 from unittest.mock import Mock, patch
 
 import pytest
+from pydantic import ValidationError
+
 from watsonx_gov.utils.http.authenticators import (
     BasicAuthenticator,
     NoAuthAuthenticator,
@@ -10,7 +12,6 @@ from watsonx_gov.utils.http.authenticators import (
     OAuth2GrantType,
 )
 from watsonx_gov.utils.http.exceptions import HttpAuthenticationError
-from pydantic import ValidationError
 
 
 class TestBasicAuthAuthenticator:

@@ -1,9 +1,10 @@
 from datetime import datetime, timedelta
 
 import httpx
+from pydantic import Field, PrivateAttr, SecretStr
+
 from watsonx_gov.utils.http.authenticators.base import BaseAuthenticator
 from watsonx_gov.utils.http.exceptions import HttpAuthenticationError
-from pydantic import Field, PrivateAttr, SecretStr
 
 
 class IBMIAMAuthenticator(BaseAuthenticator):

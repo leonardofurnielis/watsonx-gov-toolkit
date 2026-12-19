@@ -1,6 +1,8 @@
 from typing import Any
 
 import httpx
+from pydantic import BaseModel, Field, PrivateAttr
+
 from watsonx_gov.utils.http.authenticators import NoAuthAuthenticator
 from watsonx_gov.utils.http.authenticators.base import BaseAuthenticator
 from watsonx_gov.utils.http.exceptions import (
@@ -9,7 +11,6 @@ from watsonx_gov.utils.http.exceptions import (
     HttpRequestTimeoutError,
 )
 from watsonx_gov.utils.http.schemas import HttpResponse
-from pydantic import BaseModel, Field, PrivateAttr
 
 
 class HttpService(BaseModel):

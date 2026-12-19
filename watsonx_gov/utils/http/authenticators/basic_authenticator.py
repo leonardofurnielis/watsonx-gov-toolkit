@@ -1,8 +1,9 @@
 import base64
 
+from pydantic import Field, SecretStr
+
 from watsonx_gov.utils.http.authenticators.base import BaseAuthenticator
 from watsonx_gov.utils.http.exceptions import HttpAuthenticationError
-from pydantic import Field, SecretStr
 
 
 class BasicAuthenticator(BaseAuthenticator):

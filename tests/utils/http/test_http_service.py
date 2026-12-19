@@ -2,6 +2,7 @@ from unittest.mock import Mock, patch
 
 import httpx
 import pytest
+
 from watsonx_gov.utils.http import HttpService
 from watsonx_gov.utils.http.exceptions import (
     HttpConnectionError,
